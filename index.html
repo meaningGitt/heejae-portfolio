@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>김희재/HJKim — 서비스기획자/PM 포트폴리오</title>
 <meta name="description" content="문제를 구조화하고, 정책으로 풀어내는 서비스기획자/PM 김희재의 포트폴리오">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=profile-color-v2">
 </head>
 <body>
 
@@ -650,10 +650,13 @@ window.addEventListener('scroll', function once() {
 /* ---- Profile photo: monochrome at top, color while scrolling ---- */
 (function(){
   const hero = document.getElementById('hero');
+  const avatar = hero.querySelector('.avatar');
   let ticking = false;
 
   function updateProfilePhoto(){
-    hero.classList.toggle('scrolled', window.scrollY > 80);
+    const isScrolled = window.scrollY > 20;
+    hero.classList.toggle('scrolled', isScrolled);
+    avatar.classList.toggle('color-photo', isScrolled);
     ticking = false;
   }
 
@@ -663,6 +666,7 @@ window.addEventListener('scroll', function once() {
       ticking = true;
     }
   }, {passive:true});
+  updateProfilePhoto();
 })();
 
 /* ---- Nav progress bar ---- */
